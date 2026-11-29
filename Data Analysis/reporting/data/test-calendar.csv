@@ -1,0 +1,5 @@
+test_id,start_date,end_date,channel,segment,test_type,variants,status,source
+X01,2026-11-02,2026-11-15,email,active_free,subject,2,done,data
+X02,2026-11-16,2026-11-29,email,plus,layout,3,running,data
+X03,2026-11-23,2026-12-06,push,active_free,button,2,running,strategy
+X04,2026-11-30,2026-12-06,email,lapsed_90d,new_segment,1,planned,strategy

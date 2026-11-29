@@ -1,0 +1,11 @@
+text_id,channel,sent_date,segment,test_type,subject_or_title,body,deliveries
+T01,email,2026-08-04,lapsed_90d,new_segment,"Your week, calmer again",Pick up where you left off. Your plans are still here.,391
+T02,email,2026-08-18,active_free,subject,Plan Sunday in 5 minutes,A short weekly review keeps Monday calm.,414
+T03,email,2026-08-18,active_free,subject,NEW: weekly review template!!,Try the weekly review template today.,412
+T04,email,2026-09-01,lapsed_90d,button,We kept your plans safe,Your lists and notes are waiting. Open Planlicht.,408
+T05,email,2026-09-15,plus,layout,Three calm ways to use Plus,"Themes, templates and shared lists, all in Plus.",398
+T06,email,2026-09-29,lapsed_90d,subject,LAST CHANCE: 20% off Plus,Only today: 20% off Plus.,402
+T07,email,2026-10-13,active_free,new_segment,"Your plans, now on every device",Sync your week between phone and laptop.,412
+T08,email,2026-10-27,lapsed_90d,button,A quiet start to your week,"One list, one plan, one calm week. Come back to Planlicht.",401
+T09,push,2026-11-03,active_free,new_segment,Sunday review?,"Five minutes now, a calmer Monday.",399
+T10,push,2026-11-10,plus,new_segment,New theme: Nebel,A softer look for winter. Try it in Plus.,409
