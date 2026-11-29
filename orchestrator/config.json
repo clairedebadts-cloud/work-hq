@@ -1,0 +1,5 @@
+{
+  "pass_share": 0.9,
+  "small_fix_similarity": 0.85,
+  "not_managed": ["run-tests", "one-on-one", "skill-interview"]
+}

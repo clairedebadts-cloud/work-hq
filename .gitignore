@@ -1,0 +1,39 @@
+# Keys and passwords
+.env
+.env.*
+*.pem
+*.key
+*.p12
+git-crypt.key
+credentials*.json
+service-account*.json
+
+# Your own permission choices on this laptop
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# Personal folders never belong in this public repo
+Private/
+**/Private/
+
+# Real data never goes public: only synthetic sample files
+**/data/real/
+**/data/raw/
+*.xlsx
+
+# Generated
+orchestrator/report.md
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.tmp
+.vscode/
+.idea/
