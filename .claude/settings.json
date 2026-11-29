@@ -30,7 +30,7 @@
       "Read(//**/.env)",
       "Read(//**/.env.*)",
       "Read(//**/Private/**)",
-      "Read(~/.claude/channels/**)"
+      "Read(~/.claude/channels/telegram/.env)"
     ]
   },
   "sandbox": {
