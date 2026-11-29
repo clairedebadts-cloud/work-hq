@@ -1,0 +1,30 @@
+{
+  "status": "DRAFT: not confirmed by me yet. hq.py route skips this agent until draft is false in orchestrator/config.json.",
+  "lead_score": {
+    "trial_started": 30,
+    "visited_pricing": 15,
+    "seats_per_seat": 2,
+    "seats_max_points": 20,
+    "company_size": {
+      "1-9": 5,
+      "10-49": 15,
+      "50-249": 20
+    },
+    "source": {
+      "trial_signup": 10,
+      "referral": 10,
+      "webinar": 8,
+      "content_download": 4,
+      "organic": 2
+    },
+    "recency": {
+      "7": 10,
+      "30": 5,
+      "90": 0
+    },
+    "grades": {
+      "A": 75,
+      "B": 40
+    }
+  }
+}
