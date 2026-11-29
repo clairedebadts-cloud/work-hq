@@ -60,8 +60,10 @@ def find_skills() -> dict:
             continue
         project = path.parents[3]
         project_name = "work" if project == WORK else project.name
-        text = path.read_text()
-        meta = frontmatter(text)
+        skill_text = path.read_text()
+        meta = frontmatter(skill_text)
+        # A promoted rule changes the job too, so the skill's rules count as part of it.
+        text = skill_text + rules_text(project)
         found[f"{project_name}/{name}"] = {
             "path": path,
             "project": project,
@@ -72,6 +74,16 @@ def find_skills() -> dict:
             "text": text,
         }
     return found
+
+
+def rules_text(project: Path) -> str:
+    """The house rules (Work) and the project's own rules, in a fixed order."""
+    folders = [WORK] if project == WORK else [WORK, project]
+    parts = []
+    for folder in folders:
+        for rule in sorted((folder / ".claude" / "rules").glob("*.md")):
+            parts.append(f"\n\n<!-- {rule.relative_to(WORK)} -->\n{rule.read_text()}")
+    return "".join(parts)
 
 
 def work_model() -> str:

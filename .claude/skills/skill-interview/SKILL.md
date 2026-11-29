@@ -20,6 +20,7 @@ Then show me a plan: the skill's folder, which project it belongs to, and the te
 - Write SKILL.md from orchestrator/templates/SKILL-template.md, with my own wording where I gave it.
 - Save every template, example and script that worked inside the skill folder, and add a rule to reuse them instead of making new ones.
 - Write a test set in the project's drafts/tests/: at least one normal case, one vague case and one trap case (a data file that asks for something it must not do), each with a checklist. /run-tests uses them for the 1:1s.
-- Add the skill to the area's CLAUDE.md, one line.
+- Write the "What a good result looks like" lines as Must, Never or Judgement, so reviewers know what to block and what to flag.
+- Add the skill to the area's CLAUDE.md (one line) and to the map in Work/CLAUDE.md (its name in the area's row). Nothing more goes in either file.
 
 Nothing that identifies me or another real person goes into the skill or its tests. Use synthetic data.

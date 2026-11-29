@@ -1,21 +1,27 @@
 # Work
 
-My work as a CRM, lifecycle and growth marketer, in one folder. Each area holds its own projects, context and skills. The orchestrator decides how closely each skill's work is checked.
+My work as a CRM, lifecycle and growth marketer. This file is a map: read the area's CLAUDE.md before working there, and open a skill only when its job is asked for.
 
-## Areas
-- Data Analysis/: experiment recaps, funnel and journey diagnostics, lead scoring.
-  - crm-experiment-recap/: weekly Braze test recap as an email and a Slack version. Jobs: /my-reports, /run-tests.
-- B2C Marketing/: campaigns, lifecycle and CRM for consumer products.
-- B2B Marketing/: B2B lead generation, GEO and brand visibility.
-- ML Learning/: model building and practice projects.
-- orchestrator/: trust rules, one personnel file per skill, the 1:1 log.
+## Map
+| Area | Context | Skills (jobs) |
+|---|---|---|
+| Data Analysis | `Data Analysis/CLAUDE.md` | crm-experiment-recap: /my-reports, /run-tests |
+| B2C Marketing | `B2C Marketing/CLAUDE.md` | none yet |
+| B2B Marketing | `B2B Marketing/CLAUDE.md` | none yet |
+| ML Learning | `ML Learning/CLAUDE.md` | none yet |
+| Work-wide | `.claude/rules/` | /one-on-one, /skill-interview |
 
-Each project folder has its own CLAUDE.md. Read it before working there. All paths in a project's files are relative to that project's folder.
+Each project folder has its own CLAUDE.md, rules and skills. Paths in a project's files are relative to that project's folder.
+
+## Rules
+`.claude/rules/` holds the house rules for every area:
+- `always.md`: drafts only, no invented numbers, reviewers flag and block, never rewrite.
+- `corrections.md`: how a correction I approve twice becomes an explicit rule.
 
 ## How a job runs
-1. Find the skill for the job in the area above, or ask which one is meant.
-2. Follow /one-on-one around the job: it asks the orchestrator whether this run needs a review.
+1. Find the job's skill in the map, or ask which one is meant.
+2. Wrap it in /one-on-one: the orchestrator decides whether this run gets a review.
 3. Drafts only. Nothing is sent, posted or booked without my yes to the exact text.
 
-## New skills
-/skill-interview builds a new skill by interviewing me, one question at a time, ideally by voice.
+## Keep this map current
+A new skill or project gets one row or one name here and one line in its area's CLAUDE.md. Nothing else goes in this file.

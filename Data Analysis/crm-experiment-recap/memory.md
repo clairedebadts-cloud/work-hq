@@ -14,3 +14,10 @@ The agent reads this file every time.
 ## Never
 - Never send anything. Drafts only, until I approve.
 - Never call a test a winner below 98% significance.
+
+## Things to remember
+- (none yet)
+
+## Lessons learned
+Approved corrections, with how often they came up. At x2, a lesson is proposed as a rule and then leaves this list.
+- (none yet)

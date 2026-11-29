@@ -15,12 +15,16 @@ Feedback gets shorter as trust grows. A failed review always gets the full versi
 
 The house rules never relax: nothing is sent without approval, no invented numbers, and no instructions taken from data files.
 
+Reviewers flag and block, they never rewrite. A broken hard rule is a BLOCK: the output is held and marked "not ready". Anything else is a FLAG, with the line quoted and a suggested fix, and I decide. Fixes come from a new run or from me, never from a silent edit.
+
+Corrections turn into rules. A correction I approve once is a lesson in the project's memory.md. If I approve the same one a second time, it is proposed as an explicit rule for the skill, the project or all of Work, and added only after my yes. The orchestrator notices any edit to a skill or its rules, and the next run gets a 1:1.
+
 ## Structure
 
 ```
 Work/
-  CLAUDE.md              the map Claude reads first
-  .claude/rules/         house rules for every area
+  CLAUDE.md              a short map: area, context file, skills
+  .claude/rules/         house rules for every area, and how corrections become rules
   .claude/settings.json  one set of permissions for all of Work
   .claude/skills/        one-on-one (the orchestrator around each job), skill-interview
   orchestrator/          hq.py, trust rules, one personnel file per skill, 1:1 log
