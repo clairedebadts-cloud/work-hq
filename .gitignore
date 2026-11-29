@@ -23,6 +23,8 @@ Private/
 
 # Generated
 orchestrator/report.md
+# Local model errors can carry account details
+orchestrator/model-status.json
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

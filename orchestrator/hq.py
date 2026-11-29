@@ -11,6 +11,9 @@ work needs a 1:1 review. Claude Code calls it from the /one-on-one skill.
     python3 orchestrator/hq.py breach <skill> --rule "never send" [--path <held output>]
     python3 orchestrator/hq.py report [--notify]      writes orchestrator/report.md
     python3 orchestrator/hq.py notify <kind> <skill> <path>   alert me on Telegram
+    python3 orchestrator/hq.py models                 tiers, status, and which skill uses which
+    python3 orchestrator/hq.py model-down <model> --skill <skill> --error "..."
+    python3 orchestrator/hq.py model-up <model>       after I pick a replacement or it works again
 
 <skill> is project/skill, like crm-experiment-recap/my-reports. A unique skill
 name on its own also works.
@@ -35,6 +38,7 @@ WORK = HERE.parent
 PERSONNEL = HERE / "personnel"
 LOG = HERE / "one-on-ones.md"
 CONFIG = json.loads((HERE / "config.json").read_text())
+MODEL_STATUS = HERE / "model-status.json"
 
 # --------------------------------------------------------------- skill registry
 
@@ -47,7 +51,7 @@ def frontmatter(text: str) -> dict:
     for line in block.strip().splitlines():
         key, _, value = line.partition(":")
         if key.strip():
-            meta[key.strip()] = value.strip()
+            meta[key.strip()] = value.split(" #")[0].strip()
     return meta
 
 
@@ -71,7 +75,7 @@ def find_skills() -> dict:
             "project": project,
             "area": project.parent.name if project != WORK else "Work",
             "description": meta.get("description", ""),
-            "model": meta.get("model") or work_model(),
+            "model": meta.get("model") or work_model(project),
             "has_tests": (project / "drafts" / "tests" / "cases").is_dir(),
             "text": text,
         }
@@ -88,11 +92,19 @@ def rules_text(project: Path) -> str:
     return "".join(parts)
 
 
-def work_model() -> str:
-    settings = WORK / ".claude" / "settings.json"
-    if settings.exists():
-        return json.loads(settings.read_text()).get("model", "default")
+def work_model(project: Path = WORK) -> str:
+    """The session model: the project's settings first, then Work's."""
+    for folder in (project, WORK):
+        settings = folder / ".claude" / "settings.json"
+        if settings.exists():
+            model = json.loads(settings.read_text()).get("model")
+            if model:
+                return model
     return "default"
+
+
+def models_down() -> dict:
+    return json.loads(MODEL_STATUS.read_text()) if MODEL_STATUS.exists() else {}
 
 
 def resolve(name: str, skills: dict) -> str:
@@ -180,6 +192,14 @@ def setup_changes(pf, s) -> str:
 def cmd_start(args, skills):
     key = resolve(args.skill, skills)
     s, pf = skills[key], load(key)
+    down = models_down().get(s["model"])
+    if down:
+        print(f"HOLD: {key} runs on {s['model']}, marked not working since {down['since']}. "
+              "Don't run the job and don't switch models. I pick the replacement.")
+        alert("model_down", s["model"], MODEL_STATUS.relative_to(WORK).as_posix())
+        return
+    if s["model"] not in CONFIG["models"].values():
+        print(f"Note: {key} runs on '{s['model']}', which is not one of the tiers in config.json.")
     change = setup_changes(pf, s)
     if pf.awaiting_review:
         due, reason = True, "review from the last run was never recorded"
@@ -280,6 +300,41 @@ def alert(kind: str, key: str, path: str) -> None:
         print(f"Alert {kind}: {status}.")
 
 
+def cmd_models(args, skills):
+    down = models_down()
+    for tier, model in CONFIG["models"].items():
+        users = [k for k, s in skills.items() if s["model"] == model]
+        state = f"NOT WORKING since {down[model]['since']}" if model in down else "ok"
+        print(f"{tier:9} {model:20} {state:28} {', '.join(users) or 'no managed skill'}")
+    for model in down.keys() - set(CONFIG["models"].values()):
+        print(f"{'(other)':9} {model:20} NOT WORKING since {down[model]['since']}")
+
+
+def cmd_model_down(args, skills):
+    key = resolve(args.skill, skills) if args.skill else "work"
+    down = models_down()
+    first = args.model not in down
+    down.setdefault(args.model, {"since": date.today().isoformat(), "reports": []})
+    down[args.model]["reports"].append({"date": date.today().isoformat(), "skill": key,
+                                        "error": " ".join(args.error.split())[:160]})
+    MODEL_STATUS.write_text(json.dumps(down, indent=2) + "\n")
+    held = [k for k, s in skills.items() if s["model"] == args.model]
+    print(f"{args.model} marked not working{'' if first else ' (again)'}. On hold: {', '.join(held) or 'no managed skill'}.")
+    log([f"## {date.today().isoformat()} · MODEL NOT WORKING · {args.model}",
+         f"Reported by {key}. On hold: {', '.join(held) or 'no managed skill'}.",
+         "Waiting for me to pick a replacement."])
+    alert("model_down", args.model, MODEL_STATUS.relative_to(WORK).as_posix())
+
+
+def cmd_model_up(args, skills):
+    down = models_down()
+    if down.pop(args.model, None) is None:
+        sys.exit(f"{args.model} is not marked as not working.")
+    MODEL_STATUS.write_text(json.dumps(down, indent=2) + "\n")
+    print(f"{args.model} cleared. Skills on it can run again.")
+    log([f"## {date.today().isoformat()} · MODEL BACK · {args.model}", "Cleared by me."])
+
+
 def cmd_notify(args, skills):
     key = "work" if args.skill == "work" else resolve(args.skill, skills)
     alert(args.kind, key, args.path)
@@ -320,11 +375,16 @@ def main():
     p.add_argument("--path", help="the held output, relative to Work")
     p = sub.add_parser("notify"); p.add_argument("kind", choices=sorted(doorbell.TEMPLATES))
     p.add_argument("skill"); p.add_argument("path")
+    sub.add_parser("models")
+    p = sub.add_parser("model-down"); p.add_argument("model")
+    p.add_argument("--skill"); p.add_argument("--error", required=True)
+    p = sub.add_parser("model-up"); p.add_argument("model")
     args = ap.parse_args()
     skills = find_skills()
     {"skills": cmd_skills, "status": cmd_status, "start": cmd_start, "review": cmd_review,
      "breach": cmd_breach, "report": cmd_report,
-     "notify": cmd_notify}[args.cmd](args, skills)
+     "notify": cmd_notify, "models": cmd_models, "model-down": cmd_model_down,
+     "model-up": cmd_model_up}[args.cmd](args, skills)
 
 
 if __name__ == "__main__":

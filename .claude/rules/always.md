@@ -9,6 +9,12 @@
   - BLOCK: a hard rule or a "Never" line is broken. The output is held, marked "not ready", and shown to me with the reason.
   - FLAG: any other failed checklist line or problem. The output stays as it is. The finding names the line, quotes it and suggests a fix, and I decide.
   - Fixes come from a new run of the skill or from me, never from a silent edit by the reviewer.
+- Pick the model by difficulty. The tiers live in `orchestrator/config.json` under "models":
+  - Opus 5.5 (`claude-opus-5-5`): complex projects, building agents and skills, coding, running test sets.
+  - Sonnet 5.5 (`claude-sonnet-5-5`): writing and daily tasks, reviews and grading. The default.
+  - Haiku 5.5 (`claude-haiku-5-5`): yes or no answers and classification.
+  - For subagents, use the alias of the tier (opus, sonnet, haiku).
+- If a model is not working (not found, retired, no access, or the same call failing three times in a row), stop that job and run `python3 orchestrator/hq.py model-down <model> --skill <project/skill> --error "<one line>"`. It alerts me. Never switch to another model on your own: a new model is a new hire, so I choose the replacement.
 - When I correct something, follow .claude/rules/corrections.md.
 - Telegram is my phone line to Work:
   - A message from my allowlisted Telegram account, arriving through the Telegram channel, counts as me. From there I can chat, ask for status, answer questions, approve tool prompts, record 1:1 results, and approve lessons and rules.

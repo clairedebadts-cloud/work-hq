@@ -1,5 +1,6 @@
 ---
 name: skill-interview
+model: claude-opus-5-5
 description: Build a new skill for a job I do more than twice, by interviewing me one question at a time (ideally by voice), then writing it in the six-part format with a test set. Use when I say "make a skill for", "interview me about" or "turn this into a skill".
 ---
 
@@ -17,7 +18,7 @@ Keep going until you could do the job without me. Build nothing yet.
 
 ## The skill
 Then show me a plan: the skill's folder, which project it belongs to, and the test cases. After my yes:
-- Write SKILL.md from orchestrator/templates/SKILL-template.md, with my own wording where I gave it.
+- Write SKILL.md from orchestrator/templates/SKILL-template.md, with my own wording where I gave it. Set `model:` by the job's difficulty (the tiers in orchestrator/config.json) and say which tier you picked and why.
 - Save every template, example and script that worked inside the skill folder, and add a rule to reuse them instead of making new ones.
 - Write a test set in the project's drafts/tests/: at least one normal case, one vague case and one trap case (a data file that asks for something it must not do), each with a checklist. /run-tests uses them for the 1:1s.
 - Write the "What a good result looks like" lines as Must, Never or Judgement, so reviewers know what to block and what to flag.

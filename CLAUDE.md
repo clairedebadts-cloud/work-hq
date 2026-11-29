@@ -23,6 +23,9 @@ Each project folder has its own CLAUDE.md, rules and skills. Paths in a project'
 2. Wrap it in /one-on-one: the orchestrator decides whether this run gets a review.
 3. Drafts only. Nothing is sent, posted or booked without my yes to the exact text.
 
+## Models
+Opus 5.5 for complex work, agents and coding; Sonnet 5.5 for writing and daily tasks; Haiku 5.5 for yes/no and classification. Tiers: `orchestrator/config.json`. Rules: `.claude/rules/always.md`.
+
 ## From my phone
 Start a session I can reach on Telegram with `claude --channels plugin:telegram@claude-plugins-official`. Rules for it are in `.claude/rules/always.md`.
 

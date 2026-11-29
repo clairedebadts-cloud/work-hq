@@ -7,5 +7,10 @@
     "skill-interview"
   ],
   "notify": true,
-  "notify_daily_cap": 10
+  "notify_daily_cap": 10,
+  "models": {
+    "complex": "claude-opus-5-5",
+    "writing": "claude-sonnet-5-5",
+    "classify": "claude-haiku-5-5"
+  }
 }

@@ -19,6 +19,10 @@ Reviewers flag and block, they never rewrite. A broken hard rule is a BLOCK: the
 
 Corrections turn into rules. A correction I approve once is a lesson in the project's memory.md. If I approve the same one a second time, it is proposed as an explicit rule for the skill, the project or all of Work, and added only after my yes. The orchestrator notices any edit to a skill or its rules, and the next run gets a 1:1.
 
+## Models
+
+Each job runs on the model its difficulty needs: Opus 5.5 for complex projects, agents and coding, Sonnet 5.5 for writing and daily tasks, Haiku 5.5 for yes or no and classification. Models are pinned by exact ID, so an upgrade is a deliberate change and the orchestrator treats it as a new hire. If a model stops working, the job stops, the orchestrator alerts me, and every job on that model is on hold until I pick the replacement. Nothing switches models on its own.
+
 ## Telegram
 
 I can talk to Work from my phone. A private Telegram bot connects to a running Claude Code session through Claude Code's Telegram channel (start it with `claude --channels plugin:telegram@claude-plugins-official`). Only my paired Telegram account gets through.

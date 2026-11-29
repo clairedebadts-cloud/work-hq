@@ -19,8 +19,10 @@ TEMPLATES = {
     "approval_waiting": "Approval waiting on {skill}. Sends are approved at the laptop: {path}",
     "review_due": "1:1 due for {skill}. Reply here or open Claude Code: {path}",
     "weekly_report": "Weekly orchestrator report ready. Reply here or open Claude Code: {path}",
+    "model_down": "Model {skill} is not working. Jobs on it are on hold until you pick a replacement. Reply here or open Claude Code: {path}",
 }
-ALWAYS_SEND = {"block"}  # a BLOCK goes through even over the daily cap
+NEVER_HELD = {"block", "model_down"}  # these go through even over the daily cap
+NEVER_SKIPPED = {"block"}             # a BLOCK is relayed every time, even twice a day
 
 
 def _safe_path(path: str) -> str:
@@ -61,13 +63,13 @@ def notify(kind: str, skill: str, path: str, config: dict) -> tuple[str, str]:
 
     # The same alert goes out once a day. A BLOCK is never skipped.
     key = f"| {kind} | {skill} | {path} |"
-    if kind not in ALWAYS_SEND and any(key in l and l.endswith("| ready") for l in lines):
+    if kind not in NEVER_SKIPPED and any(key in l and l.endswith("| ready") for l in lines):
         return "duplicate today, not relayed again", message
 
     ready_today = sum(1 for l in lines if l.endswith("| ready"))
     if not config.get("notify", True):
         status = "off (notify is false in config.json)"
-    elif kind not in ALWAYS_SEND and ready_today >= config.get("notify_daily_cap", 10):
+    elif kind not in NEVER_HELD and ready_today >= config.get("notify_daily_cap", 10):
         status = "held (daily cap reached)"
     else:
         status = "ready"

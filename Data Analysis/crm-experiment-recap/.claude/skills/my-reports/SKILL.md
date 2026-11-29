@@ -1,5 +1,6 @@
 ---
 name: my-reports
+model: claude-sonnet-5-5
 description: Turn the week's Braze test results in data/ into a plain-language recap, as an email and a shorter Slack version, saved as one draft for approval. Run it on Tuesdays or whenever the person asks for the Braze test recap.
 ---
 Paths below are relative to this project folder: Work/Data Analysis/crm-experiment-recap/.

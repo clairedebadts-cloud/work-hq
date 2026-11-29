@@ -1,5 +1,6 @@
 ---
 name: skill-name
+model: claude-sonnet-5-5  # by difficulty: claude-opus-5-5 (complex, agents, coding), claude-sonnet-5-5 (writing, daily), claude-haiku-5-5 (yes/no, classification)
 description: One line. What the job is and when to use it. Claude reads this line to decide whether to open the skill, so make it specific.
 ---
 
