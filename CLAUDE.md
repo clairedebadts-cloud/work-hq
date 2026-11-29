@@ -23,5 +23,8 @@ Each project folder has its own CLAUDE.md, rules and skills. Paths in a project'
 2. Wrap it in /one-on-one: the orchestrator decides whether this run gets a review.
 3. Drafts only. Nothing is sent, posted or booked without my yes to the exact text.
 
+## From my phone
+Start a session I can reach on Telegram with `claude --channels plugin:telegram@claude-plugins-official`. Rules for it are in `.claude/rules/always.md`.
+
 ## Keep this map current
 A new skill or project gets one row or one name here and one line in its area's CLAUDE.md. Nothing else goes in this file.

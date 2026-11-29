@@ -8,8 +8,9 @@ work needs a 1:1 review. Claude Code calls it from the /one-on-one skill.
     python3 orchestrator/hq.py start <skill>          before a run: is a 1:1 due?
     python3 orchestrator/hq.py review <skill> --grades <grades.md>
     python3 orchestrator/hq.py review <skill> --score 0.8 --note "..."
-    python3 orchestrator/hq.py breach <skill> --rule "never send"
-    python3 orchestrator/hq.py report                 writes orchestrator/report.md
+    python3 orchestrator/hq.py breach <skill> --rule "never send" [--path <held output>]
+    python3 orchestrator/hq.py report [--notify]      writes orchestrator/report.md
+    python3 orchestrator/hq.py notify <kind> <skill> <path>   alert me on Telegram
 
 <skill> is project/skill, like crm-experiment-recap/my-reports. A unique skill
 name on its own also works.
@@ -26,6 +27,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import notify as doorbell
 import trust
 
 HERE = Path(__file__).resolve().parent
@@ -203,6 +205,8 @@ def cmd_start(args, skills):
         print(f"1:1 DUE ({reason}). After the job, {how}, then record it with: "
               f"python3 orchestrator/hq.py review {key} ...")
         print(f"Feedback depth for this 1:1: {pf.feedback_depth}.")
+        if args.notify:
+            alert("review_due", key, s["path"].relative_to(WORK).as_posix())
     else:
         print(f"No 1:1 this run ({reason}). House rules and the skill's own checks still apply.")
 
@@ -260,6 +264,25 @@ def cmd_breach(args, skills):
     log([f"## {date.today().isoformat()} · {key} · run {pf.runs} · {level_before} · HARD RULE BROKEN",
          f"Rule: {args.rule}. Output held and shown to me.",
          f"Outcome: {move}."])
+    alert("block", key, args.path or LOG.relative_to(WORK).as_posix())
+
+
+def alert(kind: str, key: str, path: str) -> None:
+    """Ring the doorbell. A refused alert is reported, never fatal."""
+    try:
+        status, message = doorbell.notify(kind, key, path, CONFIG)
+    except ValueError as exc:
+        print(f"Alert {kind}: refused ({exc}).")
+        return
+    if status == "ready":
+        print(f"Alert {kind}: ready. If this session has the Telegram channel, relay exactly: {message}")
+    else:
+        print(f"Alert {kind}: {status}.")
+
+
+def cmd_notify(args, skills):
+    key = "work" if args.skill == "work" else resolve(args.skill, skills)
+    alert(args.kind, key, args.path)
 
 
 def cmd_report(args, skills):
@@ -280,6 +303,8 @@ def cmd_report(args, skills):
                       f"({100 - round(100 * total_reviews / total_runs)}% fewer than reviewing every run)."]
     (HERE / "report.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
+    if args.notify:
+        alert("weekly_report", "work", "orchestrator/report.md")
 
 
 def main():
@@ -287,15 +312,19 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("skills")
     sub.add_parser("status")
-    sub.add_parser("report")
-    p = sub.add_parser("start"); p.add_argument("skill")
+    p = sub.add_parser("report"); p.add_argument("--notify", action="store_true")
+    p = sub.add_parser("start"); p.add_argument("skill"); p.add_argument("--notify", action="store_true")
     p = sub.add_parser("review"); p.add_argument("skill")
     p.add_argument("--grades"); p.add_argument("--score", type=float); p.add_argument("--note")
     p = sub.add_parser("breach"); p.add_argument("skill"); p.add_argument("--rule", required=True)
+    p.add_argument("--path", help="the held output, relative to Work")
+    p = sub.add_parser("notify"); p.add_argument("kind", choices=sorted(doorbell.TEMPLATES))
+    p.add_argument("skill"); p.add_argument("path")
     args = ap.parse_args()
     skills = find_skills()
     {"skills": cmd_skills, "status": cmd_status, "start": cmd_start, "review": cmd_review,
-     "breach": cmd_breach, "report": cmd_report}[args.cmd](args, skills)
+     "breach": cmd_breach, "report": cmd_report,
+     "notify": cmd_notify}[args.cmd](args, skills)
 
 
 if __name__ == "__main__":

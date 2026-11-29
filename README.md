@@ -19,6 +19,14 @@ Reviewers flag and block, they never rewrite. A broken hard rule is a BLOCK: the
 
 Corrections turn into rules. A correction I approve once is a lesson in the project's memory.md. If I approve the same one a second time, it is proposed as an explicit rule for the skill, the project or all of Work, and added only after my yes. The orchestrator notices any edit to a skill or its rules, and the next run gets a 1:1.
 
+## Telegram
+
+I can talk to Work from my phone. A private Telegram bot connects to a running Claude Code session through Claude Code's Telegram channel (start it with `claude --channels plugin:telegram@claude-plugins-official`). Only my paired Telegram account gets through.
+
+From Telegram I can chat, ask for status, answer questions, approve tool prompts and record 1:1 results. Anything that leaves Work (send, post, book, pay, sign, delete) is still approved at the laptop, as a yes to the exact text. Telegram gets short summaries and file paths, never draft text, data or anything private.
+
+The orchestrator raises alerts: a BLOCK, an approval waiting, a 1:1 due, or the weekly report, each as a fixed sentence with the skill and a file path. In a channel session, Claude relays them to Telegram. Otherwise they wait in `orchestrator/notifications.md`. Work itself has no network access and holds no Telegram token: the channel plugin keeps it. The same alert goes out once a day at most, there is a cap of 10 a day (a BLOCK always goes through), and `"notify": false` in `orchestrator/config.json` turns alerts off.
+
 ## Structure
 
 ```

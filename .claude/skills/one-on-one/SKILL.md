@@ -12,7 +12,8 @@ The orchestrator decides how closely each skill's work is checked: every run dur
 4. If the answer said "1:1 DUE":
    - If the skill has a test set, run /run-tests for it in its project folder, then `python3 orchestrator/hq.py review <project/skill> --grades <path to the new grades.md>`.
    - If not, start a reviewer subagent. It sees only the skill's "What a good result looks like" (or Proof) section and the output, never the rest of the skill, and it may read files but not edit them. Paste it the reviewer brief below. Then `python3 orchestrator/hq.py review <project/skill> --score <share of lines passed, 0 to 1> --note "<main finding>"`.
-5. Show me the findings as they came back, unedited. Give feedback at the depth the orchestrator named: detailed (every finding and its suggested fix), focused (top two), summary (one line), exceptions (only if something failed). A BLOCK is always shown in full, whatever the depth.
+5. If the job saved anything to drafts/outbox/, run `python3 orchestrator/hq.py notify approval_waiting <project/skill> <path to the outbox file, relative to Work>`. The alert only says something is waiting; the yes still happens here.
+6. Show me the findings as they came back, unedited. Give feedback at the depth the orchestrator named: detailed (every finding and its suggested fix), focused (top two), summary (one line), exceptions (only if something failed). A BLOCK is always shown in full, whatever the depth.
 
 ## Reviewer brief
 > You are reviewing, not editing. Do not change the output or any file. For each checklist line, answer PASS, FLAG or BLOCK, and quote the line of the output that proves it. If there is no quote, the line fails.
