@@ -1,0 +1,7 @@
+{
+  "ai_act": {
+    "adapting": false,
+    "source": "https://ai-act-service-desk.ec.europa.eu/en",
+    "note": "Set adapting to true only while the AI Act summary is being updated. Research goes to the orchestrator as a FLAG and enters regulations/ only after my yes."
+  }
+}
