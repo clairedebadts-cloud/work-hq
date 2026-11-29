@@ -58,3 +58,7 @@ Noted by a hook. The next run of the affected agent or skill gets a 1:1.
 - 2026-11-29 23:01 · skills · .claude/skills/lead-scoring/SKILL.md
 - 2026-11-29 23:01 · Write · .claude/skills/nurturing-sequence/SKILL.md
 - 2026-11-29 23:01 · skills · .claude/skills/nurturing-sequence/SKILL.md
+- 2026-11-29 23:18 · Edit · .claude/agents/brand.md
+- 2026-11-29 23:18 · skills · .claude/agents/brand.md
+- 2026-11-29 23:18 · Edit · .claude/skills/brand-check/SKILL.md
+- 2026-11-29 23:18 · skills · .claude/skills/brand-check/SKILL.md
