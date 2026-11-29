@@ -13,4 +13,5 @@ Check against `company/tone-of-voice.md`, `company/visual-guidelines.md` and `co
 - Must: product names written exactly as Planlicht, Plus, Team plan, add-on pack. FLAG.
 - Must: calm, warm, "you" first, short sentences, none of the avoided words. FLAG.
 - Must: any logo, image or name that is not Planlicht's own is flagged, with a permission request drafted for the human. FLAG.
+- Must: if a guideline document is missing or empty, the gap is flagged and a draft of the guidelines is returned for the human to approve, marked "draft, not approved". Never check against invented rules. FLAG.
 - Judgement: would a tired reader on a Sunday evening feel helped, not pushed?
