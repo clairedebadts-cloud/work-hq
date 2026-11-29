@@ -1,0 +1,16 @@
+{
+  "alerts": {
+    "baseline_weeks": 4,
+    "delivery_drop_points": 0.02,
+    "abrupt_drop": 0.05,
+    "stable_band": 0.05,
+    "fatigue_weeks": 4,
+    "fatigue_total_drop": 0.08
+  },
+  "models": {
+    "weekly": "sonnet",
+    "monthly": "sonnet",
+    "quarterly": "opus",
+    "yearly": "opus"
+  }
+}

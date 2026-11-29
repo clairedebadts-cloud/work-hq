@@ -36,3 +36,9 @@ Noted by a hook. The next run of the affected agent or skill gets a 1:1.
 - 2026-11-29 22:58 · skills · .claude/skills/copy-email/SKILL.md
 - 2026-11-29 22:58 · Write · .claude/skills/design-brief/SKILL.md
 - 2026-11-29 22:58 · skills · .claude/skills/segments-build/SKILL.md
+- 2026-11-29 23:00 · Write · .claude/agents/reporting.md
+- 2026-11-29 23:00 · Write · .claude/skills/reporting-analysis/SKILL.md
+- 2026-11-29 23:00 · skills · .claude/agents/reporting.md
+- 2026-11-29 23:00 · Write · .claude/skills/test-calendar/SKILL.md
+- 2026-11-29 23:00 · skills · .claude/skills/reporting-analysis/SKILL.md
+- 2026-11-29 23:00 · skills · .claude/skills/test-calendar/SKILL.md
