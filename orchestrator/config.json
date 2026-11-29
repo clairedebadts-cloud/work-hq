@@ -12,5 +12,56 @@
     "complex": "claude-opus-5-5",
     "writing": "claude-sonnet-5-5",
     "classify": "claude-haiku-5-5"
-  }
+  },
+  "aliases": {
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "haiku": "claude-haiku-5-5"
+  },
+  "handover_after": 5,
+  "team": {
+    "orchestrator": {"kind": "manager", "folder": "orchestrator"},
+    "grader": {"kind": "blind grader", "folder": "orchestrator"},
+    "compliance": {"kind": "check", "folder": "checks/compliance"},
+    "brand": {"kind": "check", "folder": "checks/brand"},
+    "strategy-fit": {"kind": "check", "folder": "checks/strategy-fit"},
+    "b2c-strategy": {"kind": "B2C specialist", "folder": "B2C Marketing/strategy"},
+    "copy": {"kind": "B2C specialist", "folder": "B2C Marketing/copy"},
+    "segments": {"kind": "B2C specialist", "folder": "B2C Marketing/segments"},
+    "design": {"kind": "B2C specialist", "folder": "B2C Marketing/design"},
+    "reporting": {"kind": "data", "folder": "Data Analysis/reporting"},
+    "b2b-strategy": {"kind": "B2B specialist", "folder": "B2B Marketing/strategy", "draft": true},
+    "product-positioning": {"kind": "B2B specialist", "folder": "B2B Marketing/product-positioning", "draft": true},
+    "demand-generation": {"kind": "B2B specialist", "folder": "B2B Marketing/demand-generation", "draft": true},
+    "content-nurturing": {"kind": "B2B specialist", "folder": "B2B Marketing/content-nurturing", "draft": true}
+  },
+  "checks": {
+    "drafts": ["B2C Marketing/*/drafts/*", "B2B Marketing/*/drafts/*"],
+    "required": ["compliance", "brand"]
+  },
+  "tests": {
+    "calendar": "Data Analysis/reporting/data/test-calendar.csv",
+    "max_parallel": 4,
+    "tokens_per_test": 60000,
+    "token_budget": 300000
+  },
+  "routes": [
+    {"name": "new campaign email or push", "keywords": ["email", "push", "campaign", "newsletter", "subject", "send"],
+     "chain": ["segments", "copy", "compliance", "brand"], "extras": {"design": ["banner", "image", "layout", "visual"]}, "extras_at": 2,
+     "note": "Nothing is sent. The draft comes back to me with the flags and open questions."},
+    {"name": "report", "keywords": ["report", "weekly", "monthly", "quarterly", "yearly", "kpi", "kpis", "results", "dashboard"],
+     "chain": ["reporting", "me"], "note": "Sonnet for weekly and monthly, Opus for quarterly and yearly."},
+    {"name": "strategy update", "keywords": ["strategy", "positioning", "audience", "audiences", "market", "budget", "channels"],
+     "chain": ["b2c-strategy", "strategy-fit", "compliance", "me"], "note": "Always fully approved by me."},
+    {"name": "new test idea", "keywords": ["test", "experiment", "variant", "variants", "idea"],
+     "chain": ["reporting", "capacity", "me", "copy", "compliance", "brand"], "note": "Run hq.py capacity, then ask me before the test goes in the calendar."},
+    {"name": "segmentation", "keywords": ["segment", "segments", "segmentation", "lifecycle", "churned", "value"],
+     "chain": ["segments", "me"], "note": "I confirm every segmentation."},
+    {"name": "design", "keywords": ["banner", "image", "design", "visual", "layout", "logo"],
+     "chain": ["design", "brand", "compliance"]},
+    {"name": "compliance question", "keywords": ["gdpr", "consent", "accessibility", "eaa", "ai act", "legal", "regulation"],
+     "chain": ["compliance", "me"], "note": "Complex cases always go to me."},
+    {"name": "B2B", "keywords": ["b2b", "lead", "leads", "scoring", "team plan", "nurturing", "demand"],
+     "chain": ["b2b-strategy", "demand-generation", "content-nurturing", "compliance", "brand"]}
+  ]
 }

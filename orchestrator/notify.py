@@ -20,8 +20,13 @@ TEMPLATES = {
     "review_due": "1:1 due for {skill}. Reply here or open Claude Code: {path}",
     "weekly_report": "Weekly orchestrator report ready. Reply here or open Claude Code: {path}",
     "model_down": "Model {skill} is not working. Jobs on it are on hold until you pick a replacement. Reply here or open Claude Code: {path}",
+    "checkin_due": "Team check-in due ({skill}). Reply here or open Claude Code: {path}",
+    "skill_gap": "Skill gap on {skill}: it had to ask something not written down. Reply here or open Claude Code: {path}",
+    "data_alert": "Data alert from {skill}. Reply here or open Claude Code: {path}",
+    "test_capacity": "A new test needs your OK on capacity and token budget ({skill}). Reply here or open Claude Code: {path}",
+    "doc_missing": "A company document is missing for {skill}. Reply here or open Claude Code: {path}",
 }
-NEVER_HELD = {"block", "model_down"}  # these go through even over the daily cap
+NEVER_HELD = {"block", "model_down", "data_alert"}  # these go through even over the daily cap
 NEVER_SKIPPED = {"block"}             # a BLOCK is relayed every time, even twice a day
 
 

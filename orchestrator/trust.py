@@ -68,6 +68,8 @@ class PersonnelFile:
     runs: int = 0                 # runs started
     awaiting_review: bool = False # a 1:1 was due on the last run and not recorded yet
     skill_text: str = ""          # last SKILL.md seen, to size any edit
+    reviewer: str = "me"          # who reviews: me, or the orchestrator after enough agreement
+    agreement_streak: int = 0     # blind grades in a row that matched mine
 
     @property
     def supervised(self) -> bool:
