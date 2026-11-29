@@ -36,7 +36,7 @@
     "content-nurturing": {"kind": "B2B specialist", "folder": "B2B Marketing/content-nurturing", "draft": true}
   },
   "checks": {
-    "drafts": ["B2C Marketing/*/drafts/*", "B2B Marketing/*/drafts/*"],
+    "drafts": ["B2C Marketing/copy/drafts/*", "B2C Marketing/design/drafts/*", "B2B Marketing/product-positioning/drafts/*", "B2B Marketing/demand-generation/drafts/*", "B2B Marketing/content-nurturing/drafts/*"],
     "required": ["compliance", "brand"]
   },
   "tests": {
