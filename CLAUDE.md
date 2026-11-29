@@ -1,33 +1,32 @@
 # Work
 
-My work as a CRM, lifecycle and growth marketer. This file is a map: read the area's CLAUDE.md before working there, and open a skill only when its job is asked for.
+My work as a CRM, lifecycle and growth marketer. This file is a map: read the area's CLAUDE.md before working there, and open an agent or skill only when its job is asked for.
+
+The main session runs as the orchestrator (`.claude/agents/orchestrator.md`). The demo company is Planlicht, fictional; all data is synthetic.
 
 ## Map
-| Area | Context | Skills (jobs) |
+| Area | Context | Agents (and skills) |
 |---|---|---|
-| Data Analysis | `Data Analysis/CLAUDE.md` | crm-experiment-recap: /my-reports, /run-tests |
-| B2C Marketing | `B2C Marketing/CLAUDE.md` | none yet |
-| B2B Marketing | `B2B Marketing/CLAUDE.md` | none yet |
+| Company | `company/CLAUDE.md` | none: documents every agent reads, never edits |
+| B2C Marketing | `B2C Marketing/CLAUDE.md` | b2c-strategy, copy, segments, design |
+| B2B Marketing (DRAFT) | `B2B Marketing/CLAUDE.md` | b2b-strategy, product-positioning, demand-generation, content-nurturing |
+| Data Analysis | `Data Analysis/CLAUDE.md` | reporting; crm-experiment-recap: /my-reports, /run-tests |
+| Checks | `checks/*/CLAUDE.md` | compliance, brand, strategy-fit |
 | ML Learning | `ML Learning/CLAUDE.md` | none yet |
-| Work-wide | `.claude/rules/` | /one-on-one, /skill-interview |
+| Orchestrator | `orchestrator/team.md` | orchestrator, grader; /one-on-one, /skill-interview |
 
-Each project folder has its own CLAUDE.md, rules and skills. Paths in a project's files are relative to that project's folder.
+Paths in a folder's files are relative to that folder.
 
-## Rules
-`.claude/rules/` holds the house rules for every area:
-- `always.md`: drafts only, no invented numbers, reviewers flag and block, never rewrite.
-- `corrections.md`: how a correction I approve twice becomes an explicit rule.
+## Rules and guards
+- `.claude/rules/always.md`: drafts only, no invented numbers, reviewers flag and block, models by difficulty, Telegram.
+- `.claude/rules/corrections.md`: a correction I approve twice becomes a rule.
+- `.claude/hooks/`: personal data and keys are blocked in files and commits; a session cannot end with an unchecked draft.
 
 ## How a job runs
-1. Find the job's skill in the map, or ask which one is meant.
-2. Wrap it in /one-on-one: the orchestrator decides whether this run gets a review.
-3. Drafts only. Nothing is sent, posted or booked without my yes to the exact text.
-
-## Models
-Opus 5.5 for complex work, agents and coding; Sonnet 5.5 for writing and daily tasks; Haiku 5.5 for yes/no and classification. Tiers: `orchestrator/config.json`. Rules: `.claude/rules/always.md`.
+`python3 orchestrator/hq.py route "<request>"` gives the chain. Each agent starts with `hq.py start`, checks are recorded with `hq.py check`, and the result comes back to me with its flags. Nothing is sent, posted or booked without my yes to the exact text.
 
 ## From my phone
-Start a session I can reach on Telegram with `claude --channels plugin:telegram@claude-plugins-official`. Rules for it are in `.claude/rules/always.md`.
+`claude --channels plugin:telegram@claude-plugins-official` starts a session I can reach on Telegram.
 
 ## Keep this map current
-A new skill or project gets one row or one name here and one line in its area's CLAUDE.md. Nothing else goes in this file.
+A new agent or skill gets one name here and one line in its area's CLAUDE.md. Nothing else goes in this file.

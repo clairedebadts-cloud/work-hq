@@ -1,8 +1,11 @@
-# B2B Marketing
+# B2B Marketing (DRAFT)
 
-B2B lead generation, GEO (how AI search engines describe a brand) and brand visibility.
+Team plan marketing for Planlicht (fictional company, synthetic data). Every role here is built but marked **DRAFT** until I confirm it; `hq.py route` asks me before using one.
 
-## Projects
-None moved in yet. Planned: Lucerna (GEO).
+## Agents
+- strategy/: b2b-strategy. Plans for my approval (plan mode).
+- product-positioning/: product-positioning. Positioning briefs.
+- demand-generation/: demand-generation. `scripts/lead_score.py`; A leads come to me.
+- content-nurturing/: content-nurturing. Nurturing sequences for B leads with consent.
 
-Each project gets its own folder with a CLAUDE.md, .claude/skills/ and, for every skill, a test set so the orchestrator can review it.
+Planned: Lucerna (GEO: how AI search engines describe a brand).

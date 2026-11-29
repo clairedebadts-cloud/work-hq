@@ -1,8 +1,13 @@
 # B2C Marketing
 
-Campaigns, lifecycle and CRM for consumer products: journeys, segments, subject lines, compliance checks.
+Campaigns, lifecycle and CRM for Planlicht's Free and Plus customers (fictional company, synthetic data).
 
-## Projects
-None moved in yet. Planned: lumos-crm-agent (CRM compliance guardrail), Prose email A/B optimiser.
+## Agents
+- strategy/: b2c-strategy. Plans for my approval (plan mode).
+- segments/: segments. `scripts/segments.py`; I confirm every segment.
+- copy/: copy. Emails and push; `scripts/rank_past_texts.py`.
+- design/: design. Layout and banner briefs.
 
-Each project gets its own folder with a CLAUDE.md, .claude/skills/ and, for every skill, a test set so the orchestrator can review it.
+Every customer-facing draft goes through compliance and brand (checks/) before it reaches me.
+
+Planned: lumos-crm-agent (CRM compliance guardrail), Prose email A/B optimiser.

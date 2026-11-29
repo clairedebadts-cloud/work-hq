@@ -9,3 +9,4 @@
 | `Data Analysis/reporting/data/campaign_daily.csv` | reporting: the last week has an abrupt drop |
 | `Data Analysis/reporting/data/examples/` | normal, fatigue and delivery-issue weeks, to test the alerts |
 | `Data Analysis/reporting/data/test-calendar.csv` | reporting owns it; copy reads the test type |
+| `B2B Marketing/demand-generation/data/leads.csv` | demand-generation (written by `python3 demo/make_b2b_data.py`) |

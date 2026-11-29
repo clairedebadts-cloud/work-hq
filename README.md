@@ -19,6 +19,28 @@ Reviewers flag and block, they never rewrite. A broken hard rule is a BLOCK: the
 
 Corrections turn into rules. A correction I approve once is a lesson in the project's memory.md. If I approve the same one a second time, it is proposed as an explicit rule for the skill, the project or all of Work, and added only after my yes. The orchestrator notices any edit to a skill or its rules, and the next run gets a 1:1.
 
+## The team
+
+The main session is the orchestrator: it routes each request, hands work between specialists, collects checks and reports back to me. It never sends, spends or decides a complex compliance question. The demo runs for Planlicht, a fictional planning app, on synthetic data (`demo/`).
+
+| Role | Agents |
+|---|---|
+| Manager | orchestrator (main session), grader (blind, sees only checklist and output) |
+| B2C specialists | b2c-strategy (plan mode), copy, segments, design |
+| B2B specialists (DRAFT) | b2b-strategy, product-positioning, demand-generation, content-nurturing |
+| Data | reporting (reports, alerts, the test calendar) |
+| Checks | compliance (GDPR, accessibility, AI Act), brand, strategy-fit: read-only, BLOCK or FLAG |
+
+Scripts do the counting: `segments.py`, `rank_past_texts.py` (conversions first, opens without bots), `alerts.py` (delivery problem, fatigue or abrupt drop), `lead_score.py`. Four worked scenarios are in `orchestrator/team.md`.
+
+**Review hand-over.** Every agent starts in Onboarding, and I review every run. The blind grader grades the same runs. After 5 blind grades in a row that match mine, the orchestrator takes over clear yes/no checks for that agent; judgement calls stay with me. Any disagreement hands review back to me and the count starts again. Check-ins with me are daily while any agent is onboarding, weekly while any is developing, otherwise monthly.
+
+**Hooks.**
+- `pii_guard`: blocks phone numbers, street addresses, email addresses and keys in any file write and in any git commit.
+- `stop_checks`: the session cannot finish while a customer-facing draft has no current compliance and brand check.
+- `compliance_scope`: the compliance agent reads only its own folder and the draft under check. It can search the web only on the EU AI Act Service Desk, and only while research is switched on.
+- `session_start` opens every session with the team status and the check-in. `config_change` logs edits to skills, rules, agents and settings.
+
 ## Models
 
 Each job runs on the model its difficulty needs: Opus 5.5 for complex projects, agents and coding, Sonnet 5.5 for writing and daily tasks, Haiku 5.5 for yes or no and classification. Models are pinned by exact ID, so an upgrade is a deliberate change and the orchestrator treats it as a new hire. If a model stops working, the job stops, the orchestrator alerts me, and every job on that model is on hold until I pick the replacement. Nothing switches models on its own.
@@ -35,19 +57,25 @@ The orchestrator raises alerts: a BLOCK, an approval waiting, a 1:1 due, or the 
 
 ```
 Work/
-  CLAUDE.md              a short map: area, context file, skills
+  CLAUDE.md              a short map: area, context file, agents
+  .claude/agents/        the team, one file per agent
+  .claude/skills/        job skills the agents preload, plus one-on-one and skill-interview
   .claude/rules/         house rules for every area, and how corrections become rules
-  .claude/settings.json  one set of permissions for all of Work
-  .claude/skills/        one-on-one (the orchestrator around each job), skill-interview
-  orchestrator/          hq.py, trust rules, one personnel file per skill, 1:1 log
+  .claude/hooks/         personal-data guard, check gate, compliance scope, session start
+  .claude/settings.json  one set of permissions and hooks for all of Work
+  orchestrator/          hq.py, trust and team rules, personnel files, team.md
+  company/               strategy, tone of voice, visual guidelines (read, never edited)
+  checks/                compliance, brand, strategy-fit
+  B2C Marketing/         strategy, copy, segments, design
+  B2B Marketing/         strategy, product-positioning, demand-generation, content-nurturing (DRAFT)
   Data Analysis/
+    reporting/             reports, alerts, test calendar
     crm-experiment-recap/  weekly Braze test recap, tested blind on five cases
-  B2C Marketing/
-  B2B Marketing/
+  demo/                  seeded generators for the synthetic data
   ML Learning/
 ```
 
-Each project keeps its own CLAUDE.md, skills and test set. The orchestrator finds every skill under Work, and uses each project's blind-graded test set (`/run-tests`) as the 1:1 review.
+Each agent folder keeps its own CLAUDE.md, memory.md, data/ and drafts/. The orchestrator fingerprints each agent file with its preloaded skills and rules, so any edit makes the next run a review.
 
 ## Why it is cheap to run
 
@@ -61,9 +89,11 @@ Each project keeps its own CLAUDE.md, skills and test set. The orchestrator find
 Open this folder in Claude Code and ask for a job in plain English, or:
 
 ```
-python3 orchestrator/hq.py skills    # what it manages
-python3 orchestrator/hq.py status    # trust level and next 1:1 per skill
-python3 orchestrator/hq.py report    # summary in orchestrator/report.md
+python3 orchestrator/hq.py status            # every agent and skill: level, reviewer, next 1:1
+python3 orchestrator/hq.py route "<request>" # which agents, in which order
+python3 orchestrator/hq.py capacity          # room for another test?
+python3 orchestrator/hq.py checkin           # what the next check-in covers
+python3 orchestrator/selftest.py             # the orchestrator's own tests
 ```
 
 ## Credits
